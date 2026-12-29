@@ -176,6 +176,21 @@ Install the role:
 ansible-galaxy role install click0.mfsbsd_install_via_linux_lite
 ```
 
+Or straight from GitHub, without Ansible Galaxy - for example when Galaxy is not available.
+Galaxy keeps only the list of roles, the code comes from GitHub either way. `requirements.yml`:
+
+```yaml
+- name: click0.mfsbsd_install_via_linux_lite
+  src: git+https://github.com/click0/ansible-mfsbsd-install-via-linux-lite.git
+  version: 1.2.2  # a tag from the Releases page; without this line - the main branch
+```
+
+```
+ansible-galaxy role install -r requirements.yml
+```
+
+Keep the `name` line: without it the role is installed under the name of the repository and the playbooks do not find it.
+
 A playbook. Facts are not needed, and gathering them fails on a host without Python:
 
 ```yaml
